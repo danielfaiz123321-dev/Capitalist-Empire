@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capitalist Empire — From Mahasiswa to Billionaire</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- LAYAR 1: TITLE SCREEN -->
+  <section id="title-screen" class="screen active">
+    <div class="menu-box">
+      <div class="badge">IDLE TYCOON</div>
+      <h1 class="game-title">CAPITALIST<br><span>EMPIRE</span></h1>
+      <p class="game-subtitle">Dari Mahasiswa sampai Jadi Miliarder</p>
+      <button id="btn-start" class="btn-primary btn-large">START</button>
+    </div>
+  </section>
+
+  <!-- LAYAR 2: MAIN MENU -->
+  <section id="main-menu" class="screen">
+    <div class="menu-box">
+      <h2 class="menu-title">MAIN MENU</h2>
+      <div class="menu-buttons">
+        <button id="btn-new-game" class="btn-primary">New Game</button>
+        <button id="btn-continue" class="btn-secondary">Continue</button>
+        <button id="btn-load-game" class="btn-secondary">Load Game</button>
+        <button id="btn-save-game" class="btn-secondary">Save Game</button>
+        <button id="btn-credits" class="btn-ghost">Credits</button>
+      </div>
+      <div class="menu-audio-bar">
+        <button class="audio-btn" type="button" data-audio-toggle>🔊 Sound: ON</button>
+        <input class="audio-slider" type="range" min="0" max="100" value="60" aria-label="Volume Sound" data-audio-volume />
+      </div>
+      <p id="menu-status" class="menu-status"></p>
+    </div>
+  </section>
+
+  <!-- LAYAR 3: CREDITS -->
+  <section id="credits-screen" class="screen">
+    <div class="menu-box">
+      <h2 class="menu-title">CREDITS</h2>
+      <div class="credits-content">
+        <p><strong>Creator & Developer</strong><br>Daniel Faiz</p>
+        <p><strong>Concept</strong><br>Idle Tycoon — Mahasiswa to Billionaire</p>
+        <p><strong>Built With</strong><br>HTML • CSS • JavaScript</p>
+      </div>
+      <button id="btn-back-menu" class="btn-secondary">Back to Menu</button>
+    </div>
+  </section>
+
+  <!-- LAYAR 4: GAMEPLAY -->
+  <section id="game-screen" class="screen">
+    <div class="app">
+      <header class="top-bar">
+        <div>
+          <div class="label">TOTAL CASH</div>
+          <div id="money-display" class="money">$0.00</div>
+        </div>
+        <div class="top-actions">
+          <div class="buy-mode">
+            <span>Buy:</span>
+            <button class="mode-btn active" data-mode="1">x1</button>
+            <button class="mode-btn" data-mode="10">x10</button>
+            <button class="mode-btn" data-mode="max">MAX</button>
+          </div>
+          <button id="boost-btn" class="boost-btn">⚡ 2x Cash (30s)</button>
+          <div class="audio-controls">
+            <button id="btn-audio-toggle" class="audio-btn" type="button" data-audio-toggle>🔊 Sound: ON</button>
+            <input id="audio-volume" class="audio-slider" type="range" min="0" max="100" value="60" aria-label="Volume Sound" data-audio-volume />
+          </div>
+          <button id="btn-open-menu" class="menu-shortcut-btn">Menu</button>
+        </div>
+      </header>
+
+      <section class="time-bar" aria-label="Informasi Waktu">
+        <div class="time-main">
+          <div class="time-display-group">
+            <div class="label">WAKTU GAME (TIME)</div>
+            <div id="time-display" class="time-value">Tahun 1 • Bulan 1 • Hari 1 • Jam 0</div>
+            <div id="time-subdisplay" class="time-sub">Total: 0 Tahun 0 Bulan 0 Hari 0 Jam</div>
+          </div>
+        </div>
+      </section>
+
+      <main id="business-list" class="business-list"></main>
+
+      <footer class="footer">
+        <div class="footer-actions">
+          <button id="btn-quick-save" class="save-btn">Save Game</button>
+          <button id="btn-quick-load" class="load-btn">Load Game</button>
+          <button id="reset-btn" class="reset-btn">Reset Save</button>
+        </div>
+      </footer>
+    </div>
+  </section>
+
+  <!-- MODAL SUBTIPE PEKERJAAN -->
+  <div id="subtype-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="subtype-modal-title">
+    <div id="subtype-modal-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span id="subtype-modal-icon" class="modal-biz-icon">🎓</span>
+          <div>
+            <h3 id="subtype-modal-title" class="modal-title">Subtipe Pekerjaan</h3>
+            <p id="subtype-modal-subtitle" class="modal-subtitle">Pilih atau buka cabang/layanan untuk bonus pendapatan.</p>
+          </div>
+        </div>
+        <button id="subtype-modal-close" class="modal-close-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div id="subtype-modal-notice" class="modal-notice"></div>
+      <div id="subtype-modal-list" class="subtype-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL SAVE SLOT -->
+  <div id="save-slot-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="save-slot-title">
+    <div id="save-slot-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-biz-icon">💾</span>
+          <div>
+            <h3 id="save-slot-title" class="modal-title">Save Game (Pilih Slot)</h3>
+            <p class="modal-subtitle">Simpan progres ke slot agar aman dan tidak tertimpa saat New Game.</p>
+          </div>
+        </div>
+        <button id="save-slot-close" class="modal-close-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div id="save-slot-notice" class="modal-notice"></div>
+      <div id="save-slot-list" class="slot-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL LOAD GAME -->
+  <div id="load-game-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="load-game-title">
+    <div id="load-game-backdrop" class="modal-backdrop"></div>
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title-wrap">
+          <span class="modal-biz-icon">📂</span>
+          <div>
+            <h3 id="load-game-title" class="modal-title">Load Game</h3>
+            <p class="modal-subtitle">Pilih slot atau auto-save yang ingin dilanjutkan.</p>
+          </div>
+        </div>
+        <button id="load-game-close" class="modal-close-btn" type="button" aria-label="Tutup">✕</button>
+      </div>
+      <div id="load-game-notice" class="modal-notice"></div>
+      <div id="load-game-list" class="slot-list"></div>
+    </div>
+  </div>
+
+  <script src="subtypes/mahasiswa.js"></script>
+  <script src="subtypes/warkop.js"></script>
+  <script src="subtypes/laundry.js"></script>
+  <script src="subtypes/gym.js"></script>
+  <script src="subtypes/startup.js"></script>
+  <script src="subtypes/investasi.js"></script>
+  <script src="save-slot.js"></script>
+  <script src="load-game.js"></script>
+  <script src="audio.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
